@@ -16,7 +16,7 @@ function run(cmd, args, opts = {}) {
 
 const repo = "zhuconv/viberesearch";
 const marketplace = "viberesearch";
-const claudePlugins = ["engineer", "research"];
+const claudePlugins = ["engineer", "research", "workflow"];
 
 console.log("Equipping viberesearch environment...");
 

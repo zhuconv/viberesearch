@@ -23,6 +23,12 @@ Skills load when their `description` matches user intent. There is no `/<name>` 
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`readme-generator`](skills/research/readme-generator/SKILL.md) | Use when creating or rewriting README.md for projects. Triggers on "write README", "create README", "update README". Creates human-focused documentation with proper structure. Takes content from [serejaris/personal-corp-skills](https://github.com/serejaris/personal-corp-skills/tree/b517d36f4e047fcc38f3430df6e0bfe86ed44555/skills/readme-generator) at that pinned commit — diff against it to pick up upstream changes. Step 1 calls `mcp__exa__web_search_exa`; without an Exa MCP server configured, that step has nothing to call. |
 
+### Set: `workflow` — git/PR hygiene (`workflow@viberesearch`)
+
+| Name               | Trigger description                                                                                                                                                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`done`](skills/workflow/done/SKILL.md) | Use when finished with a branch or PR and ready to wrap up — clears legacy worktrees and branches (remote and local) whose PR has landed, and switches back to the default branch. Triggers on "I'm done with this branch/PR", "clean up this worktree", "wrap up and go back to main", "close out this PR". |
+
 The set a local skill belongs to is declared in `.claude-plugin/marketplace.json` (the `skills` array of the set's plugin entry) — the directory placement under `skills/<set>/` mirrors it for humans, and `scripts/doctor.sh` enforces that the two stay in sync.
 
 ---
@@ -60,7 +66,7 @@ None registered by default. Add to `.mcp.json` when the agent needs a new tool o
 
 ```
 /reload-plugins
-/skills           # should list every skill above (prefixed `engineer:` / `research:` when ambiguous)
+/skills           # should list every skill above (prefixed `engineer:` / `research:` / `workflow:` when ambiguous)
 /mcp              # should be empty until MCP servers are added to .mcp.json
 /doctor           # plugin health summary
 ```
