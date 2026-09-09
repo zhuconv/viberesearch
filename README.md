@@ -8,9 +8,9 @@ This repo is three things at once:
 2. A **Claude Code plugin marketplace** (`.claude-plugin/marketplace.json`).
 3. An **`npx` bootstrap installer** (`bin/viberesearch.mjs`) that wires a fresh machine: Claude Code via the plugin marketplace, Codex via the `skills` CLI.
 
-Skills here are ours to maintain — not live aliases of someone else's repo. Skills are organized into sets by directory (`skills/<set>/<name>/`), one directory per set: **`engineer`** (code quality, Slidev decks, SVG→PNG rendering), **`research`** (README generation), and **`workflow`** (git/PR hygiene). More sets land here the same way as we add skills.
+Skills here are ours to maintain — not live aliases of someone else's repo. Skills are organized into sets by directory (`skills/<set>/<name>/`), one directory per set: **`coding`** (README generation; for the broader coding toolkit, install [Matt Pocock's skills](#useful-content-from-elsewhere) directly), **`writing`** (academic prose: humanizing AI-assisted text, cutting defensive caveats), and **`workflow`** (engineering chores: codebase simplification, Slidev decks, SVG→PNG rendering, git/PR wrap-up). More sets land here the same way as we add skills.
 
-In the `npx skills add` interactive picker, sets appear as toggleable groups. The grouping comes from `.claude-plugin/marketplace.json`, where each set is a plugin entry claiming its skills via an explicit `skills` path array — not from the directory names; a skill nobody claims would show under "Other". Claude Code installs each entry as its own plugin (`engineer@viberesearch`, `research@viberesearch`, `workflow@viberesearch`). Codex has no native plugin here — it gets skills through the `npx skills add` route like every other non-Claude agent. (A native Codex plugin was shipped briefly and removed: its manifest takes a single recursive skills path, so it can't express per-set installs, and the subscription route added little over the skills CLI.)
+In the `npx skills add` interactive picker, sets appear as toggleable groups. The grouping comes from `.claude-plugin/marketplace.json`, where each set is a plugin entry claiming its skills via an explicit `skills` path array — not from the directory names; a skill nobody claims would show under "Other". Claude Code installs each entry as its own plugin (`coding@viberesearch`, `writing@viberesearch`, `workflow@viberesearch`). Codex has no native plugin here — it gets skills through the `npx skills add` route like every other non-Claude agent. (A native Codex plugin was shipped briefly and removed: its manifest takes a single recursive skills path, so it can't express per-set installs, and the subscription route added little over the skills CLI.)
 
 Every skill lives in exactly one place (`skills/<set>/<name>/`) and ships through every route. The plugin route only adds value over the skills.sh route for artifact types the skills standard doesn't cover — sub-agents, hooks, MCP servers — which are empty today; use it when this repo starts shipping those.
 
@@ -47,7 +47,7 @@ npx --yes github:zhuconv/viberesearch
 What this does, in order:
 
 1. Confirms `git`, `node`, and `npm` exist.
-2. If `claude` (Claude Code CLI) is on your `PATH`: adds the marketplace, updates it, installs each set plugin (`engineer`, `research`, `workflow`) at user scope, and lists installed plugins.
+2. If `claude` (Claude Code CLI) is on your `PATH`: adds the marketplace, updates it, installs each set plugin (`coding`, `writing`, `workflow`) at user scope, and lists installed plugins.
 3. If `codex` is on your `PATH`: runs `npx skills add zhuconv/viberesearch -g -a codex -y --skill '*'`, installing every skill into `~/.agents/skills/`.
 4. If `gh` is installed, runs `gh auth status` so you know GitHub-token-using MCP servers will resolve when you add them.
 5. If `op` (1Password CLI) is installed, runs `op whoami` for the same reason.
@@ -65,8 +65,8 @@ If you'd rather not run the bootstrap, register the marketplace directly inside 
 ```bash
 claude plugin marketplace add zhuconv/viberesearch
 claude plugin marketplace update viberesearch
-claude plugin install engineer@viberesearch --scope user
-claude plugin install research@viberesearch --scope user
+claude plugin install coding@viberesearch --scope user
+claude plugin install writing@viberesearch --scope user
 claude plugin install workflow@viberesearch --scope user
 claude plugin list
 ```
@@ -114,9 +114,9 @@ viberesearch/
 │                                     #   (strict: false + a skills array)
 ├── .mcp.json                         # MCP server registrations (Claude plugin route)
 ├── skills/                           # Skills (shared) — skills.sh catalog layout
-│   ├── engineer/                     #   set: code quality + technical artifacts
-│   ├── research/                     #   set: README generation
-│   └── workflow/                     #   set: git/PR hygiene
+│   ├── coding/                       #   set: README generation
+│   ├── writing/                      #   set: academic prose editing
+│   └── workflow/                     #   set: engineering chores (simplify, decks, SVG→PNG, git/PR)
 ├── agents/                           # Sub-agents (Claude Code only) — see CONTENT.md
 ├── hooks/
 │   └── hooks.json                    # Lifecycle hooks (Claude Code only); empty by default
@@ -207,7 +207,7 @@ from a shell that has `claude` and/or `codex` on its `PATH`. The bootstrap re-re
 
 ## Troubleshooting
 
-**Skill appears twice in `/skills`.** Both install routes are active on this machine: the set plugins and the standalone skills from `npx skills add`. Remove one — `claude plugin uninstall engineer@viberesearch` / `research@viberesearch` / `workflow@viberesearch`, or delete the duplicates from `~/.claude/skills/` (they're symlinks created by the `skills` CLI).
+**Skill appears twice in `/skills`.** Both install routes are active on this machine: the set plugins and the standalone skills from `npx skills add`. Remove one — `claude plugin uninstall coding@viberesearch` / `writing@viberesearch` / `workflow@viberesearch`, or delete the duplicates from `~/.claude/skills/` (they're symlinks created by the `skills` CLI).
 
 **Skill not appearing in `/skills`.** Check the YAML frontmatter — it must start with `---` on the first line, end with `---`, and contain at least `name:` and `description:`. The directory name and `name:` should match. After fixing, run `/reload-plugins`.
 

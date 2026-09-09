@@ -51,7 +51,7 @@ If you need a behaviour that must work in both CLIs, prefer **skills + MCP serve
 
 **When to choose it.** You catch yourself re-typing the same set of instructions ("when reviewing code, check correctness, then reproducibility, then…"). The model already knows how to do the underlying work; you just want it to follow your procedure when the right kind of task shows up.
 
-**Where it lives.** `skills/<set>/<skill-name>/SKILL.md` — sets today are `engineer`, `research`, and `workflow`. Only add a new set directory when there's a skill to put in it. Directory name and frontmatter `name` must match. After creating the skill, **claim it** by appending its path to the matching set entry's `skills` array in `.claude-plugin/marketplace.json` — Claude Code and the skills.sh set grouping both read that array (unclaimed skills are invisible to the Claude plugin and show under "Other" in `npx skills add`). Codex needs no registration; the `npx skills add` route discovers the catalog on its own. `scripts/doctor.sh` fails if disk and claims drift.
+**Where it lives.** `skills/<set>/<skill-name>/SKILL.md` — sets today are `coding`, `writing`, and `workflow`. Only add a new set directory when there's a skill to put in it. Directory name and frontmatter `name` must match. After creating the skill, **claim it** by appending its path to the matching set entry's `skills` array in `.claude-plugin/marketplace.json` — Claude Code and the skills.sh set grouping both read that array (unclaimed skills are invisible to the Claude plugin and show under "Other" in `npx skills add`). Codex needs no registration; the `npx skills add` route discovers the catalog on its own. `scripts/doctor.sh` fails if disk and claims drift.
 
 **Minimum schema:**
 
@@ -288,7 +288,7 @@ To register a new bin, add it to `package.json`:
 The repo root (with its set entries in `marketplace.json`) is itself the answer to "I want skills + agents + hooks + MCP + scripts shipped together." If your new artifact fits the same audience, permission boundary, and release cadence as what's already there, **add it to an existing set directly** using the sections above. You don't create a new plugin for every new skill.
 
 You're touching the right files when:
-- you want the installed set plugins (currently `engineer@viberesearch`, `research@viberesearch`, `workflow@viberesearch`) and the `npx skills add` route to keep delivering more capability over time,
+- you want the installed set plugins (currently `coding@viberesearch`, `writing@viberesearch`, `workflow@viberesearch`) and the `npx skills add` route to keep delivering more capability over time,
 - the artifact serves the same workflow as the rest (research / coding loops),
 - it doesn't introduce dependencies or risks the rest of the repo doesn't already accept.
 
@@ -347,7 +347,7 @@ viberesearch/
 ├── .mcp.json                            # 5. MCP servers (Claude plugin route)
 ├── hooks/hooks.json                     # 3. hooks (Claude only)
 ├── agents/<name>.md                     # 2. sub-agents (Claude only)
-├── skills/<set>/<name>/SKILL.md         # 1. skills (sets: engineer, research, workflow) — also what `npx skills add` installs
+├── skills/<set>/<name>/SKILL.md         # 1. skills (sets: coding, writing, workflow) — also what `npx skills add` installs
 ├── scripts/<name>.sh                    # 4a. repo scripts
 └── plugins/<new-plugin>/                # 7. additional plugins live here
 ```

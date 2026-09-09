@@ -4,43 +4,45 @@
     "name": "zhuconv"
   },
   "metadata": {
-    "description": "Personal skills for vibe research/coding, organized into sets by directory (currently: engineer, research, workflow). Install via `npx skills add zhuconv/viberesearch`."
+    "description": "Personal skills for vibe research/coding, organized into sets by directory (currently: coding, writing, workflow). Install via `npx skills add zhuconv/viberesearch`."
   },
   "plugins": [
     {
-      "name": "engineer",
+      "name": "coding",
       "source": "./",
       "strict": false,
-      "description": "Engineer set: simplifying codebases and producing polished technical artifacts.",
+      "description": "Coding set: writing code-adjacent documentation such as human-focused READMEs.",
       "category": "productivity",
       "skills": [
-        "./skills/engineer/reclaim-code-entropy",
-        "./skills/engineer/slidev-deck",
-        "./skills/engineer/svg-to-png-render"
+        "./skills/coding/readme-generator"
       ],
-      "version": "0.8.0"
+      "version": "0.9.0"
     },
     {
-      "name": "research",
+      "name": "writing",
       "source": "./",
       "strict": false,
-      "description": "Research set: generating human-focused README documentation.",
+      "description": "Writing set: editing academic prose and proposals — removing AI tells, over-claims, and defensive caveats.",
       "category": "productivity",
       "skills": [
-        "./skills/research/readme-generator"
+        "./skills/writing/academic-humanizer",
+        "./skills/writing/anti-defensive-writing"
       ],
-      "version": "0.8.0"
+      "version": "0.9.0"
     },
     {
       "name": "workflow",
       "source": "./",
       "strict": false,
-      "description": "Workflow set: git/PR hygiene — wrapping up finished branches and worktrees.",
+      "description": "Workflow set: engineering chores — codebase simplification passes, Slidev decks, SVG→PNG rendering, and git/PR wrap-up.",
       "category": "productivity",
       "skills": [
-        "./skills/workflow/done"
+        "./skills/workflow/done",
+        "./skills/workflow/reclaim-code-entropy",
+        "./skills/workflow/slidev-deck",
+        "./skills/workflow/svg-to-png-render"
       ],
-      "version": "0.8.0"
+      "version": "0.9.0"
     }
   ]
 }
