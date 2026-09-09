@@ -8,7 +8,7 @@ This repo is three things at once:
 2. A **Claude Code plugin marketplace** (`.claude-plugin/marketplace.json`).
 3. An **`npx` bootstrap installer** (`bin/viberesearch.mjs`) that wires a fresh machine: Claude Code via the plugin marketplace, Codex via the `skills` CLI.
 
-Skills here are ours — not live aliases of someone else's repo. Skills are organized into sets by directory (`skills/<set>/<name>/`), one directory per set: **`engineer`** (Slidev decks, SVG→PNG rendering), **`research`** (README generation), and **`workflow`** (git/PR hygiene). More sets land here the same way as we add skills.
+Skills here are ours to maintain — not live aliases of someone else's repo. Skills are organized into sets by directory (`skills/<set>/<name>/`), one directory per set: **`engineer`** (code quality, Slidev decks, SVG→PNG rendering), **`research`** (README generation), and **`workflow`** (git/PR hygiene). More sets land here the same way as we add skills.
 
 In the `npx skills add` interactive picker, sets appear as toggleable groups. The grouping comes from `.claude-plugin/marketplace.json`, where each set is a plugin entry claiming its skills via an explicit `skills` path array — not from the directory names; a skill nobody claims would show under "Other". Claude Code installs each entry as its own plugin (`engineer@viberesearch`, `research@viberesearch`, `workflow@viberesearch`). Codex has no native plugin here — it gets skills through the `npx skills add` route like every other non-Claude agent. (A native Codex plugin was shipped briefly and removed: its manifest takes a single recursive skills path, so it can't express per-set installs, and the subscription route added little over the skills CLI.)
 
@@ -114,7 +114,7 @@ viberesearch/
 │                                     #   (strict: false + a skills array)
 ├── .mcp.json                         # MCP server registrations (Claude plugin route)
 ├── skills/                           # Skills (shared) — skills.sh catalog layout
-│   ├── engineer/                     #   set: decks + figures
+│   ├── engineer/                     #   set: code quality + technical artifacts
 │   ├── research/                     #   set: README generation
 │   └── workflow/                     #   set: git/PR hygiene
 ├── agents/                           # Sub-agents (Claude Code only) — see CONTENT.md

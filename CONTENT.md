@@ -10,10 +10,11 @@ Live inventory of every artifact this repo contributes to Claude Code and Codex 
 
 Skills load when their `description` matches user intent. There is no `/<name>` slash command unless one is explicitly added.
 
-### Set: `engineer` — producing output (`engineer@viberesearch`)
+### Set: `engineer` — code quality and technical artifacts (`engineer@viberesearch`)
 
 | Name               | Trigger description                                                                                                                                                                                                                                                                       |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`reclaim-code-entropy`](skills/engineer/reclaim-code-entropy/SKILL.md) | Find, rank, and safely remove accidental codebase complexity by proving consumers, dynamic entrypoints, compatibility obligations, duplicate representations, and lifecycle ownership. Adapted from [Yevanchen/reclaim-code-entropy](https://github.com/Yevanchen/reclaim-code-entropy/tree/491cbff12cdc6988dfb18dec15b2c3bc4db512f1/skills/reclaim-code-entropy) at that pinned commit; this repository owns the copy, and future upstream updates should be reviewed as diffs rather than followed automatically. |
 | [`slidev-deck`](skills/engineer/slidev-deck/SKILL.md) | Author or refactor a Slidev deck (a `slides.md`, especially under jiajun's `slides-hub` repo) following the concise "one-claim-per-slide" house style; covers layout grammar, page-size budgets, the build/verify loop, and the recurring overflow / separator / illustration pitfalls.   |
 | [`svg-to-png-render`](skills/engineer/svg-to-png-render/SKILL.md) | Render SVG files to exact-dimension PNG screenshots using a real Chromium browser. Use when converting SVG diagrams or vector artifacts into PNGs for GitHub README display, documentation, visual verification, or non-cropped export.                                           |
 

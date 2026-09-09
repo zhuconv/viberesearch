@@ -11,13 +11,14 @@
       "name": "engineer",
       "source": "./",
       "strict": false,
-      "description": "Engineer set: authoring Slidev decks and rendering SVG diagrams to PNG for docs and presentations.",
+      "description": "Engineer set: simplifying codebases and producing polished technical artifacts.",
       "category": "productivity",
       "skills": [
+        "./skills/engineer/reclaim-code-entropy",
         "./skills/engineer/slidev-deck",
         "./skills/engineer/svg-to-png-render"
       ],
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
     {
       "name": "research",
@@ -28,7 +29,7 @@
       "skills": [
         "./skills/research/readme-generator"
       ],
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
     {
       "name": "workflow",
@@ -39,7 +40,7 @@
       "skills": [
         "./skills/workflow/done"
       ],
-      "version": "0.7.0"
+      "version": "0.8.0"
     }
   ]
 }
