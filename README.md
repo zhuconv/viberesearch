@@ -28,8 +28,9 @@ Every skill lives in exactly one place (`skills/<set>/<name>/`) and ships throug
 On any machine with `node`/`npm`:
 
 ```bash
-npx skills add zhuconv/viberesearch -g    # user scope: skills available everywhere
-npx skills add zhuconv/viberesearch       # or: current project only
+npx skills add zhuconv/viberesearch -g          # user scope: skills available everywhere
+npx skills add cathrynlavery/diagram-design -g  # companion diagramming skill (52 diagram types)
+npx skills add zhuconv/viberesearch             # or: current project only
 ```
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) detects the coding agents installed on the machine (Claude Code, Codex, Cursor, Copilot, …) and links every skill into each agent's own skills directory (`~/.claude/skills/` for Claude Code, the shared `~/.agents/skills/` for Codex, …) — no marketplace registration, no per-CLI adaptation. Re-run the same command any time to refresh to the latest `master`. Browse the repo's listing at [skills.sh](https://www.skills.sh) once indexed.
@@ -49,8 +50,9 @@ What this does, in order:
 1. Confirms `git`, `node`, and `npm` exist.
 2. If `claude` (Claude Code CLI) is on your `PATH`: adds the marketplace, updates it, installs each set plugin (`coding`, `writing`, `workflow`) at user scope, and lists installed plugins.
 3. If `codex` is on your `PATH`: runs `npx skills add zhuconv/viberesearch -g -a codex -y --skill '*'`, installing every skill into `~/.agents/skills/`.
-4. If `gh` is installed, runs `gh auth status` so you know GitHub-token-using MCP servers will resolve when you add them.
-5. If `op` (1Password CLI) is installed, runs `op whoami` for the same reason.
+4. If `claude` or `codex` is on your `PATH`: installs [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) globally via `npx skills add` (`~/.agents/skills/diagram-design`, symlinked into `~/.claude/skills/diagram-design` for Claude Code).
+5. If `gh` is installed, runs `gh auth status` so you know GitHub-token-using MCP servers will resolve when you add them.
+6. If `op` (1Password CLI) is installed, runs `op whoami` for the same reason.
 
 If a CLI isn't installed, that section is skipped silently — re-run the same command after you install it.
 
@@ -69,6 +71,7 @@ claude plugin install coding@viberesearch --scope user
 claude plugin install writing@viberesearch --scope user
 claude plugin install workflow@viberesearch --scope user
 claude plugin list
+npx skills add cathrynlavery/diagram-design -g -a claude-code -s diagram-design -y
 ```
 
 Each set is an independent plugin — install by name, skip what you don't want.
@@ -90,6 +93,7 @@ Codex is served by the skills CLI route (there is no native Codex plugin — see
 
 ```bash
 npx skills add zhuconv/viberesearch -g -a codex
+npx skills add cathrynlavery/diagram-design -g -a codex -s diagram-design -y
 ```
 
 Then start a new Codex session and confirm with:
@@ -228,6 +232,14 @@ from a shell that has `claude` and/or `codex` on its `PATH`. The bootstrap re-re
 ## Useful content from elsewhere
 
 Skills we didn't write aren't vendored or aliased here — installing them directly from the source keeps you on exactly what the author ships, with no drift or duplicate-maintenance burden on this repo.
+
+- **[Diagram Design](https://github.com/cathrynlavery/diagram-design)** (`cathrynlavery/diagram-design`) — editorial HTML + inline SVG diagrams across 52 diagram types (architecture, swimlane, sequence, state lifecycle, data flow, ER, quadrant, timeline, …), Mermaid / draw.io / Excalidraw / PlantUML redraws, 4px grid + `verify_geometry.py` overlap verification, and standalone SVG / `@2x` PNG export (`slidev-deck` §5 delegates deck diagrams to it). Installed automatically by `npx --yes github:zhuconv/viberesearch`, or directly via `skills`:
+
+  ```bash
+  npx skills add cathrynlavery/diagram-design -g                # interactive agent picker
+  npx skills add cathrynlavery/diagram-design -g -a claude-code codex -s diagram-design -y  # unattended (canonical copy in ~/.agents/skills/diagram-design + symlink in ~/.claude/skills/)
+  npx skills update diagram-design -g                           # pull upstream updates later
+  ```
 
 - **[Matt Pocock's skills](https://github.com/mattpocock/skills)** — grilling, spec/ticket flows, TDD, code review, domain modelling.
 

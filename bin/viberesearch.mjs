@@ -15,6 +15,7 @@ function run(cmd, args, opts = {}) {
 }
 
 const repo = "zhuconv/viberesearch";
+const diagramRepo = "cathrynlavery/diagram-design";
 const marketplace = "viberesearch";
 const claudePlugins = ["coding", "writing", "workflow"];
 
@@ -59,6 +60,19 @@ Start a new Codex session so it picks them up. Re-run this bootstrap any time to
 `);
 } else {
   console.log("\nCodex CLI not found; skipping Codex setup.");
+}
+
+const diagramAgents = [
+  ...(has("claude") ? ["claude-code"] : []),
+  ...(has("codex") ? ["codex"] : []),
+];
+if (diagramAgents.length > 0) {
+  console.log(`\nInstalling diagram-design (${diagramRepo}) via the skills CLI...`);
+  run(
+    "npx",
+    ["-y", "skills", "add", diagramRepo, "-g", "-a", ...diagramAgents, "-s", "diagram-design", "-y"],
+    { allowFail: true },
+  );
 }
 
 if (has("gh")) {

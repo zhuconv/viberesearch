@@ -176,21 +176,20 @@ In `*for each `account`, sum amount in last 7d*` the `code` spans add ~2 px line
 
 ---
 
-## 5. Architecture / illustration SVGs
+## 5. Architecture / illustration diagrams (`diagram-design`)
 
-The user prefers high-level "stages of the system" diagrams, not full-fidelity dataflow. Conventions (see `slides-hub/projects/graph-agent-0507/public/architecture.svg`):
+Draw deck architecture and stage illustrations with the **`diagram-design`** skill (`cathrynlavery/diagram-design`), keeping the user's preference for high-level system-stage views (3 columns × 3–4 nodes is the upper bound; split denser pipelines across two slides):
 
-- **Canvas:** `1280 × 560` viewBox (or smaller); embed via `<img src="/foo.svg" class="w-full mt-3" />`
-- **Color encoding** (must match deck palette):
-  - LLM nodes → `fill="#e1d5e7" stroke="#9673a6"` (purple)
-  - Compute nodes → `fill="#dae8fc" stroke="#6c8ebf"` (blue)
-  - Store nodes → `fill="#d5e8d4" stroke="#82b366"` (green; cylinder shape OK)
-  - I/O nodes → `fill="#fff2cc" stroke="#d6b656"` (yellow)
-- **Layout:** prefer left→right column-of-stages with light dashed separators. 3 columns × 3-4 boxes is the upper bound — past that, split into two SVGs.
-- **Arrows must terminate inside a box.** An arrow that ends in empty space ("between columns" / "near a box") is the #1 source of "what is that arrow pointing at?" confusion. Use orthogonal L-shaped paths to enter the target box's edge directly. Label any arrow whose semantics aren't visually obvious (`stop`, `round k+1`, `lanes`).
-- **Loop arrows:** color the loop-back differently (`#9673a6` purple) and curve it on the side, not over the boxes.
-
-Don't add fanout fanart, decorative gradients, or shadow effects. The diagram is read in 5 seconds.
+1. **Load `diagram-design` and set the projection dials:**
+   - `size=slide-16x9` (`1600 × 900` viewBox with the projected slide type ramp — `16px` node names, readable across a room)
+   - `detail=simplified` (≤ 7 nodes) or `balanced` (≤ 12 nodes, zoned)
+   - `format=svg` (or `png` at `@2x` when a raster asset is needed)
+   - Default editorial skin unless the deck specifies another brand profile
+2. **Verify geometry before export:** run `diagram-design`'s `scripts/self_check.py` and `scripts/verify_geometry.py` on the generated `.html` until findings hit `0` (orthogonal L-shaped paths landing cleanly on box borders, masked edge labels, ≤ 2 focal-accent elements).
+3. **Export into `public/` and embed:** run `diagram-design`'s `scripts/export_png.py --svg-only` (or default SVG + `@2x` PNG) into `slides-hub/projects/<name>/public/`, then reference in `slides.md`:
+   ```html
+   <img src="/architecture.svg" class="w-full mt-3" />
+   ```
 
 ---
 
