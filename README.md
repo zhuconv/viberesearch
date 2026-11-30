@@ -1,6 +1,6 @@
 # viberesearch
 
-A personal, opinionated skill setup for vibe-coding and vibe-research with Claude Code and Codex.
+A personal, opinionated skill setup for vibe-coding and vibe-research with Claude Code, Codex and the Antigravity CLI (`agy`).
 
 This repo is three things at once:
 
@@ -22,7 +22,7 @@ npx --yes github:zhuconv/viberesearch     # the whole setup: every source below
 npx skills add zhuconv/viberesearch -g    # only this repo's sets
 ```
 
-Re-run either command any time to refresh. Then start a new Claude Code or Codex session and check with `/skills`.
+Re-run either command any time to refresh. Then start a new Claude Code, Codex or agy session and check with `/skills`.
 
 npm 12 and later refuse packages from git by default (`EALLOWGIT`). There, run the bootstrap from a clone:
 
@@ -64,9 +64,9 @@ Skills we didn't write aren't vendored or aliased here. The bootstrap installs e
 What it does, in order:
 
 1. Checks that `git`, `node` and `npm` exist.
-2. Takes the agents to install for: Claude Code if `claude` is on `PATH`, Codex if `codex` is. With neither, it stops.
+2. Takes the agents to install for: Claude Code if `claude` is on `PATH`, Codex if `codex` is, and the Antigravity CLI if `agy` is (or `~/.gemini/antigravity-cli` exists). With none, it stops.
 3. Uninstalls this repo's set plugins from Claude Code, under their current or older names: they would load the same skills a second time.
-4. Installs each source with `npx skills add <source> -g -a <agents> --skill <names> -y`. One copy of each skill lands in `~/.agents/skills/`, which Codex reads; Claude Code gets a link in `~/.claude/skills/`.
+4. Installs each source with `npx skills add <source> -g -a <agents> --skill <names> -y`. One copy of each skill lands in `~/.agents/skills/`, which Codex reads; Claude Code gets a link in `~/.claude/skills/`, and the Antigravity CLI one in `~/.gemini/config/skills/`.
 5. Gives `diagram-design` its skin: `Font source` set to `system`, so a diagram makes no request to Google Fonts. The skin is saved as the diagram-design profile `viberesearch` in `~/.diagram-design/profiles/`, beside a `default` copy of the shipped guide, and loaded into the installed style guide.
 6. Removes skills an earlier run installed that their source no longer ships (`resolving-merge-conflicts`, `writing-great-skills`).
 7. Runs `gh auth status` and `op whoami` where those CLIs exist, so you know token-using MCP servers will resolve.

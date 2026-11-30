@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Bootstrap: the author's whole skill setup, each skill from where it lives,
 // through the skills CLI (https://github.com/vercel-labs/skills). One copy of
-// each skill goes in ~/.agents/skills: Codex reads it there, and Claude Code
-// gets a link in ~/.claude/skills. Re-run it any time to refresh everything.
+// each skill goes in ~/.agents/skills: Codex reads it there, Claude Code gets a
+// link in ~/.claude/skills, and the Antigravity CLI (agy) one in
+// ~/.gemini/config/skills. Re-run it any time to refresh everything.
 // README.md, "What the bootstrap installs", lists the same sources.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -124,9 +125,14 @@ for (const cmd of ["git", "node", "npm"]) {
   }
 }
 
-const agents = [...(has("claude") ? ["claude-code"] : []), ...(has("codex") ? ["codex"] : [])];
+const agy = has("agy") || fs.existsSync(path.join(home, ".gemini/antigravity-cli"));
+const agents = [
+  ...(has("claude") ? ["claude-code"] : []),
+  ...(has("codex") ? ["codex"] : []),
+  ...(agy ? ["antigravity-cli"] : [])
+];
 if (agents.length === 0) {
-  console.log("\nNeither claude nor codex is on PATH; nothing to install. Re-run after installing one.");
+  console.log("\nNone of claude, codex and agy is on PATH; nothing to install. Re-run after installing one.");
   process.exit(0);
 }
 
@@ -157,5 +163,5 @@ if (has("op")) {
 }
 
 console.log(`
-Done. Start a new Claude Code or Codex session, then check with /skills.
+Done. Start a new Claude Code, Codex or agy session, then check with /skills.
 `);
