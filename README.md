@@ -64,9 +64,9 @@ Skills we didn't write aren't vendored or aliased here. The bootstrap installs e
 What it does, in order:
 
 1. Checks that `git`, `node` and `npm` exist.
-2. Takes the agents to install for: Claude Code if `claude` is on `PATH`, Codex if `codex` is, and the Antigravity CLI if `agy` is (or `~/.gemini/antigravity-cli` exists). With none, it stops.
+2. Takes the agents to install for: Claude Code if `claude` is on `PATH`, Codex if `codex` is. With neither, it stops.
 3. Uninstalls this repo's set plugins from Claude Code, under their current or older names: they would load the same skills a second time.
-4. Installs each source with `npx skills add <source> -g -a <agents> --skill <names> -y`. One copy of each skill lands in `~/.agents/skills/`, which Codex reads; Claude Code gets a link in `~/.claude/skills/`, and the Antigravity CLI one in `~/.gemini/config/skills/`.
+4. Installs each source with `npx skills add <source> -g -a <agents> --skill <names> -y`. One copy of each skill lands in `~/.agents/skills/`, which Codex and the Antigravity CLI (`agy`, 1.5.19+) read themselves; Claude Code gets a link in `~/.claude/skills/`.
 5. Gives `diagram-design` its skin: `Font source` set to `system`, so a diagram makes no request to Google Fonts. The skin is saved as the diagram-design profile `viberesearch` in `~/.diagram-design/profiles/`, beside a `default` copy of the shipped guide, and loaded into the installed style guide.
 6. Removes skills an earlier run installed that their source no longer ships (`resolving-merge-conflicts`, `writing-great-skills`).
 7. Runs `gh auth status` and `op whoami` where those CLIs exist, so you know token-using MCP servers will resolve.
