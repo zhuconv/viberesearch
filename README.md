@@ -24,6 +24,14 @@ npx skills add zhuconv/viberesearch -g    # only this repo's sets
 
 Re-run either command any time to refresh. Then start a new Claude Code or Codex session and check with `/skills`.
 
+npm 12 and later refuse packages from git by default (`EALLOWGIT`). There, run the bootstrap from a clone:
+
+```bash
+git clone --depth 1 https://github.com/zhuconv/viberesearch && node viberesearch/bin/viberesearch.mjs
+```
+
+Where each account may run only a few threads (TACC's login nodes allow 100), the skills CLI's git clones can fail with `unable to create thread`. Copy the setup there from a machine that has it: the folders in `~/.agents/skills`, their links in `~/.claude/skills`, `~/.agents/.skill-lock.json`, and diagram-design's profiles in `~/.diagram-design/profiles`.
+
 ---
 
 ## This repo's sets
