@@ -1,108 +1,85 @@
 # viberesearch
 
-A personal, opinionated environment for vibe-coding and vibe-research with Claude Code and Codex. One repo, one shared bundle of skills, sub-agents, hooks, and MCP servers — installable into 60+ coding agents with a single command.
+A personal, opinionated skill setup for vibe-coding and vibe-research with Claude Code and Codex.
 
 This repo is three things at once:
 
-1. A **skills repo** in the [skills.sh](https://www.skills.sh) catalog layout (`skills/<set>/<name>/SKILL.md`) — `npx skills add zhuconv/viberesearch` installs the skills into Claude Code, Codex, Cursor, and any other agent the [`skills` CLI](https://github.com/vercel-labs/skills) supports. **This is the primary install route.**
-2. A **Claude Code plugin marketplace** (`.claude-plugin/marketplace.json`).
-3. An **`npx` bootstrap installer** (`bin/viberesearch.mjs`) that wires a fresh machine: Claude Code via the plugin marketplace, Codex via the `skills` CLI.
+1. A **skills repo** in the [skills.sh](https://www.skills.sh) catalog layout (`skills/<set>/<name>/SKILL.md`), holding the skills we write and maintain ourselves. `npx skills add zhuconv/viberesearch` installs them into Claude Code, Codex, Cursor and any other agent the [`skills` CLI](https://github.com/vercel-labs/skills) supports.
+2. An **`npx` bootstrap** (`bin/viberesearch.mjs`) that installs the whole setup on a machine: these skills plus the ones we use from elsewhere, each straight from its source.
+3. A **Claude Code plugin marketplace** (`.claude-plugin/marketplace.json`) with one plugin per set. The same file groups the skills CLI's install picker into sets.
 
-Skills here are ours to maintain — not live aliases of someone else's repo. Skills are organized into sets by directory (`skills/<set>/<name>/`), one directory per set: **`coding`** (README generation; for the broader coding toolkit, install [Matt Pocock's skills](#useful-content-from-elsewhere) directly), **`writing`** (academic prose: humanizing AI-assisted text, cutting defensive caveats), and **`workflow`** (engineering chores: codebase simplification, Slidev decks, SVG→PNG rendering, git/PR wrap-up). More sets land here the same way as we add skills.
-
-In the `npx skills add` interactive picker, sets appear as toggleable groups. The grouping comes from `.claude-plugin/marketplace.json`, where each set is a plugin entry claiming its skills via an explicit `skills` path array — not from the directory names; a skill nobody claims would show under "Other". Claude Code installs each entry as its own plugin (`coding@viberesearch`, `writing@viberesearch`, `workflow@viberesearch`). Codex has no native plugin here — it gets skills through the `npx skills add` route like every other non-Claude agent. (A native Codex plugin was shipped briefly and removed: its manifest takes a single recursive skills path, so it can't express per-set installs, and the subscription route added little over the skills CLI.)
-
-Every skill lives in exactly one place (`skills/<set>/<name>/`) and ships through every route. The plugin route only adds value over the skills.sh route for artifact types the skills standard doesn't cover — sub-agents, hooks, MCP servers — which are empty today; use it when this repo starts shipping those.
-
-> **Looking for Matt Pocock's skills too?** See [Useful content from elsewhere](#useful-content-from-elsewhere) below — install his directly, rather than through an alias here, so you always get exactly what he ships.
-
-> **What's actually shipped today** lives in [`CONTENT.md`](./CONTENT.md) — the live inventory of skills, sub-agents, MCP servers, and hooks this repo contributes.
+> **What's shipped today** lives in [`CONTENT.md`](./CONTENT.md), the live inventory of this repo's skills, sub-agents, MCP servers and hooks.
 > **How to add new artifacts** (decision framework, schemas, examples) lives in [`INSTRUCTION.md`](./INSTRUCTION.md).
 
 ---
 
 ## Quick install
 
-### Skills — via skills.sh (recommended)
-
-On any machine with `node`/`npm`:
+On any machine with `git`, `node` and `npm`:
 
 ```bash
-npx skills add zhuconv/viberesearch -g          # user scope: skills available everywhere
-npx skills add cathrynlavery/diagram-design -g  # companion diagramming skill (52 diagram types)
-npx skills add zhuconv/viberesearch             # or: current project only
+npx --yes github:zhuconv/viberesearch     # the whole setup: every source below
+npx skills add zhuconv/viberesearch -g    # only this repo's sets
 ```
 
-The [`skills` CLI](https://github.com/vercel-labs/skills) detects the coding agents installed on the machine (Claude Code, Codex, Cursor, Copilot, …) and links every skill into each agent's own skills directory (`~/.claude/skills/` for Claude Code, the shared `~/.agents/skills/` for Codex, …) — no marketplace registration, no per-CLI adaptation. Re-run the same command any time to refresh to the latest `master`. Browse the repo's listing at [skills.sh](https://www.skills.sh) once indexed.
-
-> **Pick one route per machine (Claude Code).** If you also install the set plugins below, the same skills load twice — once from the plugin, once from `~/.claude/skills/`.
-
-### Full environment — plugin marketplaces + bootstrap
-
-On any machine with `git`, `node`, and `npm`:
-
-```bash
-npx --yes github:zhuconv/viberesearch
-```
-
-What this does, in order:
-
-1. Confirms `git`, `node`, and `npm` exist.
-2. If `claude` (Claude Code CLI) is on your `PATH`: adds the marketplace, updates it, installs each set plugin (`coding`, `writing`, `workflow`) at user scope, and lists installed plugins.
-3. If `codex` is on your `PATH`: runs `npx skills add zhuconv/viberesearch -g -a codex -y --skill '*'`, installing every skill into `~/.agents/skills/`.
-4. If `claude` or `codex` is on your `PATH`: installs [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) globally via `npx skills add` (`~/.agents/skills/diagram-design`, symlinked into `~/.claude/skills/diagram-design` for Claude Code).
-5. If `gh` is installed, runs `gh auth status` so you know GitHub-token-using MCP servers will resolve when you add them.
-6. If `op` (1Password CLI) is installed, runs `op whoami` for the same reason.
-
-If a CLI isn't installed, that section is skipped silently — re-run the same command after you install it.
+Re-run either command any time to refresh. Then start a new Claude Code or Codex session and check with `/skills`.
 
 ---
 
-## Manual install
+## This repo's sets
 
-If you'd rather not run the bootstrap, register the marketplace directly inside each CLI.
+Skills here are ours to maintain, not live aliases of someone else's repo. Where a skill started from someone else's work, its row in [`CONTENT.md`](./CONTENT.md) names the source and the exact commit it was taken from, so a later update check has something concrete to diff against.
 
-### Claude Code
+| Set | Skills | For |
+| --- | --- | --- |
+| `writing` | `academic-humanizer`, `anti-defensive-writing`, `readme-generator`, `release-notes` | Text for people to read: papers and proposals, READMEs, release notes |
+| `visual` | `slidev-deck`, `svg-to-png-render` | Slidev decks and exact-size SVG to PNG rendering |
+| `code` | `reclaim-code-entropy`, `done` | Codebase simplification passes and branch/PR wrap-up |
+
+Each set is one directory under `skills/` and one plugin entry in `.claude-plugin/marketplace.json`, which claims its skills through an explicit `skills` path array. In the `npx skills add` interactive picker the sets show as toggleable groups; a skill no entry claims would show under "Other".
+
+---
+
+## What the bootstrap installs
+
+Skills we didn't write aren't vendored or aliased here. The bootstrap installs each from its source, so it stays exactly what its author ships.
+
+| Source | Skills | Note |
+| --- | --- | --- |
+| [`zhuconv/viberesearch`](https://github.com/zhuconv/viberesearch) | the three sets above | |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | his `engineering/` (20) and `productivity/` (7) folders | His curated list, the same 27 his own Claude plugin ships; not his `in-progress/` or `misc/` folders |
+| [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) | `diagram-design` | With a system-fonts skin (below) |
+| [`vercel-labs/skills`](https://github.com/vercel-labs/skills) | `find-skills` | |
+| [`openai/skills`](https://github.com/openai/skills) | `playwright`, `playwright-interactive`, `screenshot` | Codex only |
+| [`microsoft/DebugMCP`](https://github.com/microsoft/DebugMCP) | `debug-live` | Only where VS Code's DebugMCP extension is installed, or with `--debug-live` |
+
+What it does, in order:
+
+1. Checks that `git`, `node` and `npm` exist.
+2. Takes the agents to install for: Claude Code if `claude` is on `PATH`, Codex if `codex` is. With neither, it stops.
+3. Uninstalls this repo's set plugins from Claude Code, under their current or older names: they would load the same skills a second time.
+4. Installs each source with `npx skills add <source> -g -a <agents> --skill <names> -y`. One copy of each skill lands in `~/.agents/skills/`, which Codex reads; Claude Code gets a link in `~/.claude/skills/`.
+5. Gives `diagram-design` its skin: `Font source` set to `system`, so a diagram makes no request to Google Fonts. The skin is saved as the diagram-design profile `viberesearch` in `~/.diagram-design/profiles/`, beside a `default` copy of the shipped guide, and loaded into the installed style guide.
+6. Removes skills an earlier run installed that their source no longer ships (`resolving-merge-conflicts`, `writing-great-skills`).
+7. Runs `gh auth status` and `op whoami` where those CLIs exist, so you know token-using MCP servers will resolve.
+
+`npx skills update` refreshes skills from their sources too, but it overwrites diagram-design's skin: re-run the bootstrap after it.
+
+---
+
+## Claude Code plugins (the other route)
+
+The sets are also Claude Code plugins. Pick one route per machine: with both, Claude Code loads every skill twice. The bootstrap uses the skills CLI and removes these plugins.
 
 ```bash
 claude plugin marketplace add zhuconv/viberesearch
 claude plugin marketplace update viberesearch
-claude plugin install coding@viberesearch --scope user
 claude plugin install writing@viberesearch --scope user
-claude plugin install workflow@viberesearch --scope user
-claude plugin list
-npx skills add cathrynlavery/diagram-design -g -a claude-code -s diagram-design -y
+claude plugin install visual@viberesearch --scope user
+claude plugin install code@viberesearch --scope user
 ```
 
-Each set is an independent plugin — install by name, skip what you don't want.
-
-Then verify inside a Claude Code session:
-
-```
-/reload-plugins
-/skills
-/mcp
-/doctor
-```
-
-The expected `/skills` and `/mcp` output matches what's listed in [`CONTENT.md`](./CONTENT.md). `/doctor` summarizes plugin health.
-
-### Codex
-
-Codex is served by the skills CLI route (there is no native Codex plugin — see above):
-
-```bash
-npx skills add zhuconv/viberesearch -g -a codex
-npx skills add cathrynlavery/diagram-design -g -a codex -s diagram-design -y
-```
-
-Then start a new Codex session and confirm with:
-
-```
-/skills
-```
-
-Re-run the same command to refresh after the repo updates. Only skills ship to Codex — `agents/`, `hooks/`, and `.mcp.json` are Claude Code plugin artifacts.
+Then verify inside a Claude Code session with `/reload-plugins`, `/skills`, `/mcp` and `/doctor`. The plugin route adds value over the skills CLI only for artifact types the skills standard doesn't cover (sub-agents, hooks, MCP servers), which are empty today. Codex has no plugin here: it gets skills through the skills CLI like every other non-Claude agent.
 
 ---
 
@@ -112,15 +89,15 @@ Re-run the same command to refresh after the repo updates. Only skills ship to C
 viberesearch/
 ├── package.json                      # Declares the `viberesearch` npx bin
 ├── bin/
-│   └── viberesearch.mjs              # Bootstrap: Claude via plugins, Codex via the skills CLI
+│   └── viberesearch.mjs              # Bootstrap: every source, through the skills CLI
 ├── .claude-plugin/
 │   └── marketplace.json              # Claude marketplace; defines each set-plugin inline
 │                                     #   (strict: false + a skills array)
 ├── .mcp.json                         # MCP server registrations (Claude plugin route)
 ├── skills/                           # Skills (shared) — skills.sh catalog layout
-│   ├── coding/                       #   set: README generation
-│   ├── writing/                      #   set: academic prose editing
-│   └── workflow/                     #   set: engineering chores (simplify, decks, SVG→PNG, git/PR)
+│   ├── writing/                      #   set: academic prose, READMEs, release notes
+│   ├── visual/                       #   set: Slidev decks, SVG→PNG
+│   └── code/                         #   set: simplification passes, branch/PR wrap-up
 ├── agents/                           # Sub-agents (Claude Code only) — see CONTENT.md
 ├── hooks/
 │   └── hooks.json                    # Lifecycle hooks (Claude Code only); empty by default
@@ -142,7 +119,7 @@ When something looks broken, ask which of these three layers it lives in.
 
 2. **Plugin manifest** — the plugin definitions live inline in `marketplace.json`: each set entry carries `strict: false` plus an explicit `skills` path array, because Claude does not auto-discover skills nested under set directories. There is no separate `plugin.json`.
 
-3. **Artifacts** — the actual content the model uses at runtime: `skills/<name>/SKILL.md`, `agents/<name>.md`, `hooks/hooks.json`, and the entries in `.mcp.json`. This is what you'll touch most often. Their current contents are catalogued in [`CONTENT.md`](./CONTENT.md).
+3. **Artifacts** — the actual content the model uses at runtime: `skills/<set>/<name>/SKILL.md`, `agents/<name>.md`, `hooks/hooks.json`, and the entries in `.mcp.json`. This is what you'll touch most often. Their current contents are catalogued in [`CONTENT.md`](./CONTENT.md).
 
 So when you "add a skill," you're editing layer 3 (and its CONTENT.md row). When you "add a plugin," you're editing all three layers. When you "publish to a new marketplace," you'd edit layer 1.
 
@@ -165,13 +142,14 @@ The short version, by intent:
 | You want to…                                       | Add a…       | Lives at                                                            |
 | -------------------------------------------------- | ------------ | ------------------------------------------------------------------- |
 | Give the agent a reusable workflow                 | Skill        | `skills/<set>/<name>/SKILL.md` + claim it in the set's `marketplace.json` entry |
+| Use a skill someone else maintains                 | Source       | a `SOURCES` entry in `bin/viberesearch.mjs` + its row above          |
 | Dispatch a specialist with its own context         | Sub-agent    | `agents/<name>.md`                                     |
 | Enforce a deterministic lifecycle rule             | Hook         | `hooks/hooks.json`                                     |
 | Provide a deterministic CLI / utility              | Script       | `scripts/<name>.sh` or `bin/<name>.mjs`                |
 | Connect to an external system / API                | MCP server   | `.mcp.json`                                            |
 | Carve a different audience or risk profile         | New plugin   | `plugins/<new-plugin>/` + register in both `marketplace.json` files |
 
-After any change: update [`CONTENT.md`](./CONTENT.md) to reflect the new artifact, run `bash scripts/doctor.sh`, then `/reload-plugins` inside Claude Code (Codex users re-run `npx skills add` and start a new session).
+After any change: update [`CONTENT.md`](./CONTENT.md) to reflect the new artifact, run `bash scripts/doctor.sh`, push, then re-run the bootstrap and start a new session.
 
 ---
 
@@ -199,21 +177,15 @@ It checks that:
 - `.claude-plugin/marketplace.json`, `.mcp.json`, and `hooks/hooks.json` exist and parse.
 - Every `skills/<set>/<name>/SKILL.md` on disk is claimed by exactly one set entry in `.claude-plugin/marketplace.json`, every claimed path exists, and at least one skill is present.
 
-It does not validate frontmatter inside `SKILL.md` or `agents/*.md` — those errors only show up when the CLI tries to load them. So after a structural pass, also re-run:
-
-```bash
-npx --yes github:zhuconv/viberesearch
-```
-
-from a shell that has `claude` and/or `codex` on its `PATH`. The bootstrap re-registers and updates the marketplace, then installs or refreshes the plugin so both CLIs can pick up your edits.
+It does not validate frontmatter inside `SKILL.md` or `agents/*.md` — those errors only show up when the CLI tries to load them. So after a structural pass and a push, also re-run `npx --yes github:zhuconv/viberesearch` and check `/skills` in a new session.
 
 ---
 
 ## Troubleshooting
 
-**Skill appears twice in `/skills`.** Both install routes are active on this machine: the set plugins and the standalone skills from `npx skills add`. Remove one — `claude plugin uninstall coding@viberesearch` / `writing@viberesearch` / `workflow@viberesearch`, or delete the duplicates from `~/.claude/skills/` (they're symlinks created by the `skills` CLI).
+**Skill appears twice in `/skills`.** Both routes are active on this machine: a set plugin and the skills CLI's link in `~/.claude/skills/`. Re-run the bootstrap, which uninstalls the plugins, or uninstall them yourself (`claude plugin uninstall writing@viberesearch`, and so on).
 
-**Skill not appearing in `/skills`.** Check the YAML frontmatter — it must start with `---` on the first line, end with `---`, and contain at least `name:` and `description:`. The directory name and `name:` should match. After fixing, run `/reload-plugins`.
+**Skill not appearing in `/skills`.** Check the YAML frontmatter — it must start with `---` on the first line, end with `---`, and contain at least `name:` and `description:`. The directory name and `name:` should match. Then start a new session.
 
 **MCP server fails to start (red status in `/mcp`).** Copy the `command` and `args` from `.mcp.json` and run them in a normal terminal. The real error (missing package, bad token, network) will print there. Most often: the CLI was launched from a shell that didn't have the required env var. CONTENT.md lists which servers need which vars.
 
@@ -223,46 +195,9 @@ from a shell that has `claude` and/or `codex` on its `PATH`. The bootstrap re-re
 
 **Sub-agent not delegated to.** The parent decides based on the `description`. If it never picks your agent, the description is too generic or overlaps with another agent. Tighten it, then `/reload-plugins`.
 
-**Codex doesn't see the skills.** Codex has no plugin route here — install with `npx skills add zhuconv/viberesearch -g -a codex -y --skill '*'`, confirm files landed in `~/.agents/skills/`, then start a new Codex session. Don't use `--all`: it overrides `-a` and installs to every detected agent, duplicating the Claude plugin skills.
+**Codex doesn't see the skills.** Confirm they landed in `~/.agents/skills/`, then start a new Codex session. Don't add `--all` to a manual `npx skills add`: it overrides `-a` and links the skills into every agent the CLI detects.
 
 **Plugin install fails with a manifest validation error.** Run `claude plugin validate .` for the real message. The Claude set entries in `marketplace.json` rely on `strict: false` plus explicit `skills` arrays; a typo in a claimed path, or a claimed directory missing its `SKILL.md`, fails the install. `bash scripts/doctor.sh` catches path/claim mismatches before pushing.
-
----
-
-## Useful content from elsewhere
-
-Skills we didn't write aren't vendored or aliased here — installing them directly from the source keeps you on exactly what the author ships, with no drift or duplicate-maintenance burden on this repo.
-
-- **[Diagram Design](https://github.com/cathrynlavery/diagram-design)** (`cathrynlavery/diagram-design`) — editorial HTML + inline SVG diagrams across 52 diagram types (architecture, swimlane, sequence, state lifecycle, data flow, ER, quadrant, timeline, …), Mermaid / draw.io / Excalidraw / PlantUML redraws, 4px grid + `verify_geometry.py` overlap verification, and standalone SVG / `@2x` PNG export (`slidev-deck` §5 delegates deck diagrams to it). Installed automatically by `npx --yes github:zhuconv/viberesearch`, or directly via `skills`:
-
-  ```bash
-  npx skills add cathrynlavery/diagram-design -g                # interactive agent picker
-  npx skills add cathrynlavery/diagram-design -g -a claude-code codex -s diagram-design -y  # unattended (canonical copy in ~/.agents/skills/diagram-design + symlink in ~/.claude/skills/)
-  npx skills update diagram-design -g                           # pull upstream updates later
-  ```
-
-- **[Matt Pocock's skills](https://github.com/mattpocock/skills)** — grilling, spec/ticket flows, TDD, code review, domain modelling.
-
-  `-y` means fully unattended: it skips every prompt, including the group picker, and just installs everything discovered. There is no flag to select a group non-interactively — `--skill` only matches individual skill names, not group/plugin names — so "unattended" and "curated (no drafts)" don't fit in one line the same way. Pick by what you want:
-
-  - **Curated, by hand (recommended)** — drop `-y` so the group picker appears, then **toggle on "Mattpocock Skills", leave "Other" unchecked**, and confirm:
-    ```bash
-    npx skills add mattpocock/skills
-    ```
-  - **Curated, unattended** — his `skills/` splits into buckets; `engineering/` + `productivity/` are the ones he promotes (verified: 17 + 5 = his plugin's exact 22-skill curated list). Two commands, no prompts:
-    ```bash
-    npx skills add mattpocock/skills/skills/engineering -y
-    npx skills add mattpocock/skills/skills/productivity -y
-    ```
-  - **Everything, unattended** — also pulls his `deprecated/`, `in-progress/`, `personal/`, `misc/` buckets (41 skills total, not curated):
-    ```bash
-    npx skills add mattpocock/skills -y
-    ```
-  - **Claude Code plugin** — a native subscription, always exactly his curated 22, updates when he bumps his version:
-    ```bash
-    claude plugin marketplace add mattpocock/skills
-    claude plugin install mattpocock-skills@mattpocock
-    ```
 
 ---
 
