@@ -14,7 +14,7 @@ Release notes tell users what changed for them and what to do about it. Write fo
 3. **Sort** each change into one section of the template. Done when every change sits in exactly one section.
 4. **Write** one entry per change, by the entry rules. Done when every entry meets every rule.
 5. **Edit** every sentence by the sentence rules. Done when every rule has been applied to every entry.
-6. **Cold read** the notes, by the reader test. Done when every entry passes.
+6. **Cold read** the notes, by the reader test. Done when every entry passes, or has had three readers and your recorded decision.
 
 ## Template
 
@@ -71,10 +71,11 @@ A **cold reader** has seen nothing but the notes.
 
 1. Start a fresh subagent, or a new session, and give it only the draft: no repo, no commits, no conversation. Tell it to read as a user who knows the product's screens but has never seen its code, issues or team chat, and to answer from the notes alone.
 2. Ask it, for each entry: "In one sentence: what changed for you, and what will you do differently?" Then ask: "What is unclear? What do the notes assume you already know? What would you still ask before upgrading?"
-3. An entry fails when its answer is wrong or vague, or when the reader flags it.
-4. Rewrite each failing entry, then test again with a new cold reader: one that has read a draft is no longer cold.
+3. An entry passes when its answer is right and specific, and no flag shows the reader misread it. These don't fail it: a question the docs answer, a word kept on purpose for the notes' readers (record why), and a remark on style that leaves the meaning as the entry means it.
+4. An entry fails when its answer is wrong or vague, or when a flag shows a misreading: the reader took a word in a sense the entry doesn't mean, or found two entries that really disagree. Rewrite each failing entry, then test again with a new cold reader: one that has read a draft is no longer cold.
+5. At most three readers per entry. After the third, the writer decides: keep the entry, or rewrite it once more without a new reader, and record why, with what the readers flagged.
 
-Done when every entry passes, and every question left is one the docs answer.
+Done when every entry has passed, or has had three readers and the writer's recorded decision.
 
 A pass proves meaning, not brevity: a cold reader parses long entries that people skip, so the entry rules still bind.
 
@@ -155,4 +156,14 @@ secret step should clear Zen's cache once. A third reader nearly skimmed
 past that step under a "Breaking" heading, since nothing broke, and couldn't
 tell whether to clear before quitting or after reopening. Hence the name
 Action needed, and numbered upgrade steps that say when.
+
+Changed on 2026-12-07, the reader test's pass and its limit. Under "an
+entry fails when the reader flags it", zenius 0.2.8's one entry took 11
+readers and 0.2.9's two took 4 each, though every reader's one-sentence
+answer was right: the step asks each reader to flag anything unclear, a
+new reader always finds something, and the flags didn't converge (each
+reader flagged a different word, and a fix for one, inside 25 words,
+often made the next). So an entry now passes on meaning: a right,
+specific answer with no misreading, the docs answering what's left; and
+after three readers the writer decides and records why.
 -->
