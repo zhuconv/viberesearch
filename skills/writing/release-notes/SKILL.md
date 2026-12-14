@@ -14,7 +14,7 @@ Release notes tell users what changed for them and what to do about it. Write fo
 3. **Sort** each change into one section of the template. Done when every change sits in exactly one section.
 4. **Write** one entry per change, by the entry rules. Done when every entry meets every rule.
 5. **Edit** every sentence by the sentence rules. Done when every rule has been applied to every entry.
-6. **Cold read** the notes, by the reader test. Done when every entry passes, or has had three readers and your recorded decision.
+6. **Cold read** the notes, by the reader test. Done when a reader finds no P0, or after round two and your recorded decision.
 
 ## Template
 
@@ -70,12 +70,16 @@ Six of Strunk's rules from *The Elements of Style*:
 A **cold reader** has seen nothing but the notes.
 
 1. Start a fresh subagent, or a new session, and give it only the draft: no repo, no commits, no conversation. Tell it to read as a user who knows the product's screens but has never seen its code, issues or team chat, and to answer from the notes alone.
-2. Ask it, for each entry: "In one sentence: what changed for you, and what will you do differently?" Then ask: "What is unclear? What do the notes assume you already know? What would you still ask before upgrading?"
+2. Ask it, for each entry: "In one sentence: what changed for you, and what will you do differently?" Then have it walk the install and upgrade lines as if doing them, and quote each place where it would get stuck, do steps in the wrong order, or break something.
 3. An entry passes when its answer is right and specific, and no flag shows the reader misread it. These don't fail it: a question the docs answer, a word kept on purpose for the notes' readers (record why), and a remark on style that leaves the meaning as the entry means it.
-4. An entry fails when its answer is wrong or vague, or when a flag shows a misreading: the reader took a word in a sense the entry doesn't mean, or found two entries that really disagree. Rewrite each failing entry, then test again with a new cold reader: one that has read a draft is no longer cold.
-5. At most three readers per entry. After the third, the writer decides: keep the entry, or rewrite it once more without a new reader, and record why, with what the readers flagged.
+4. Grade every finding yourself, against what the product and its installer really do. The reader's own label is a hint, not a grade:
+   - **P0**: a user who follows the notes on the usual path breaks something, loses data, is left with something that stops working, or can't go on. So is an entry whose answer is wrong, or a flag that shows a misreading: the reader took a word in a sense the entry doesn't mean, or found two entries that really disagree.
+   - **P1**: it goes wrong only on a rarer path, such as a failed step, going back to the previous version or an unusual setup, or an entry's answer comes out vague.
+   - **P2**: anything step 3 says doesn't fail an entry, or a question the reader is merely curious about.
+5. Fix each P0 by rewording or cutting the lines it names; add a step only when no rewording can do it. Fix a P1 only when one short sentence does it, and leave the rest to the docs. P2 stays as it is.
+6. Round two runs only after a P0 fix: a new cold reader, one that hasn't read a draft, reads the whole draft and reports P0 only.
 
-Done when every entry has passed, or has had three readers and the writer's recorded decision.
+Done when a reader finds no P0, or after round two. Then decide what is left yourself and record why, with what the readers flagged: keep an entry, or rewrite it once more without a new reader. A P0 still in the install or upgrade lines after round two means the release is hard to follow, not just its notes: simplify what users must do (an upgrade script, fewer steps), or ask the user.
 
 A pass proves meaning, not brevity: a cold reader parses long entries that people skip, so the entry rules still bind.
 
@@ -119,7 +123,9 @@ reader test of doc-coauthoring, and the fixed-template approach of pr.
    https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md
    Taken: give the draft to a fresh Claude with no context, ask it questions,
    ask what is ambiguous and what the doc assumes readers already know, then
-   fix and test again (Reader test, steps 1-4).
+   fix and test again (Reader test, steps 1, 2 and 6). Its questions on what
+   is ambiguous and what the doc assumes were dropped on 2026-12-14 (see the
+   last paragraph).
    Changed: its 5-10 predicted questions became one question per entry ("what
    changed for you, and what will you do differently?"), since each entry
    must stand on its own. Each retest uses a new reader, since one that has
@@ -166,4 +172,17 @@ reader flagged a different word, and a fix for one, inside 25 words,
 often made the next). So an entry now passes on meaning: a right,
 specific answer with no misreading, the docs answering what's left; and
 after three readers the writer decides and records why.
+
+Changed on 2026-12-14, the findings' grades and a limit for the whole read.
+Deskmate 0.1.3's notes took five cold readers, each reporting a "blocking"
+problem in the upgrade steps, which the limit per entry didn't cover, and the
+user asked why so many. Three of those problems came from the previous
+round's own fixes, each of which had added a step or a check, and step 2's
+open questions ("what is unclear?") always drew an answer. So the reader now
+walks the install and upgrade lines instead, the writer grades each finding
+P0, P1 or P2 against what the product really does, fixes a P0 by rewording,
+and stops after round two: the three readers per entry became two rounds for
+the whole read. A P0 left then is a design problem: that upgrade asked users
+to rebuild a driver, swap three agents' MCP entries and remove the old
+driver, which wanted a script, not more readers.
 -->
